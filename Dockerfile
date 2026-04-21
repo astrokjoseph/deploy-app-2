@@ -1,4 +1,4 @@
-# Use correct Node version
+# Next.js production Dockerfile
 FROM node:22.12.0-alpine
 
 WORKDIR /app
@@ -13,6 +13,6 @@ COPY . .
 # Build app
 RUN npm run build
 
-# Serve (adjust if needed)
+# Serve
 EXPOSE 3000
-CMD ["npm", "run", "preview"]
+CMD ["npm", "run", "start"]

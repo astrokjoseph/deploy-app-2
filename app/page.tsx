@@ -1,8 +1,9 @@
+"use client";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { isMuted, sfx, toggleMute } from "./sound";
-import "./App.css";
 
 type Player = "X" | "O";
 type Cell = Player | null;
@@ -161,12 +162,16 @@ function WinningLine({ line }: { line: [number, number, number] }) {
   );
 }
 
-export default function App() {
+export default function Page() {
   const [board, setBoard] = useState<Board>(EMPTY_BOARD);
   const [xIsNext, setXIsNext] = useState(true);
   const [scores, setScores] = useState<Scores>({ X: 0, O: 0, draws: 0 });
-  const [muted, setMuted] = useState(isMuted());
+  const [muted, setMuted] = useState(false);
   const [scoredThisRound, setScoredThisRound] = useState(false);
+
+  useEffect(() => {
+    setMuted(isMuted());
+  }, []);
 
   const winInfo = useMemo(() => calculateWinner(board), [board]);
   const isDraw = !winInfo && board.every((c) => c !== null);
@@ -319,7 +324,7 @@ export default function App() {
       </div>
 
       <footer className="footer">
-        Built with React, Vite, and Framer Motion
+        Built with React, Next.js, and Framer Motion
       </footer>
     </div>
   );
